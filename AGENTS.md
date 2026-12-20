@@ -28,7 +28,8 @@ Edit `window.ELISLAB_CONFIG.projects` in `projects.js`. Each entry renders as a 
   aboutUrl: "https://slug.elislab.dev/about", // "?" icon links here (or any custom landing/README URL)
   status: "live",                      // "live" | "wip" | "archived"
   category: "systems",                 // Short lowercase label indexed by search
-  icon: "cpu",                         // See available icons below
+  icon: "cpu",                         // Fallback monochrome icon (see below)
+  logo: "/assets/logos/slug.png",      // Optional imported project logo (PNG/SVG)
   tags: ["tag1", "tag2", "tag3"],      // Indexed by search (not cluttering the tile UI)
   summary: "Very short one-line description.", // Keep under ~55 chars so tiles stay uniform
 }
