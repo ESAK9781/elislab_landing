@@ -5,6 +5,16 @@
 (function () {
   "use strict";
 
+  // Clean trailing .html from address bar on hosted origins (keeps file:// working)
+  if (window.location.protocol !== "file:" && window.history && window.history.replaceState) {
+    const p = window.location.pathname;
+    if (p === "/index.html") {
+      window.history.replaceState(null, "", "/" + window.location.search + window.location.hash);
+    } else if (p.endsWith(".html") && p !== "/404.html") {
+      window.history.replaceState(null, "", p.slice(0, -5) + window.location.search + window.location.hash);
+    }
+  }
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const config = window.ELISLAB_CONFIG || { githubUrl: "https://github.com/ESAK9781", projects: [] };
   const projects = Array.isArray(config.projects) ? config.projects : [];
