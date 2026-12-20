@@ -68,15 +68,16 @@ window.ELISLAB_CONFIG = {
     {
       name: "MFR Studio",
       repo: "ESAK9781/mfr-studio",
-      version: "v0.1.0",
+      version: "v0.1.1",
       updated: "Dec 2026",
       icon: "doc",
       logo: "/assets/logos/mfr-studio.png",
       summary: "Native desktop Air Force memorandum editor (AFH 33-337) with live PDF preview and auto-updates.",
       builds: [
-        { os: "macos", label: "macOS", arch: "Universal", format: ".zip", size: "25.3 MB", asset: "MFR-Studio-macos-universal.zip" },
-        { os: "windows", label: "Windows", arch: "x64", format: ".zip", size: "12.3 MB", asset: "MFR-Studio-windows-x64.zip" },
-        { os: "linux", label: "Linux", arch: "x86_64", format: ".tar.gz", size: "23.4 MB", asset: "MFR-Studio-linux-x64.tar.gz" },
+        { os: "macos", label: "macOS", arch: "Universal Installer", format: ".pkg", asset: "MFR-Studio-macos-universal.pkg" },
+        { os: "windows", label: "Windows", arch: "x64 Installer", format: ".exe", asset: "MFR-Studio-windows-x64-setup.exe" },
+        { os: "linux", label: "Linux", arch: "Debian / Ubuntu", format: ".deb", asset: "MFR-Studio-linux-x64.deb" },
+        { os: "linux", label: "Linux", arch: "x86_64 Portable", format: ".tar.gz", asset: "MFR-Studio-linux-x64.tar.gz" },
       ],
     },
     {
