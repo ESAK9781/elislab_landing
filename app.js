@@ -456,11 +456,14 @@
           if (release.html_url) item.releasesUrl = release.html_url;
           if (Array.isArray(release.assets) && release.assets.length) {
             item.builds.forEach((b) => {
-              const match = release.assets.find(
-                (a) =>
-                  (b.asset && a.name.toLowerCase() === b.asset.toLowerCase()) ||
-                  (b.format && a.name.toLowerCase().endsWith(b.format.toLowerCase()))
-              );
+              const exact = b.asset
+                ? release.assets.find((a) => a.name.toLowerCase() === b.asset.toLowerCase())
+                : null;
+              const match =
+                exact ||
+                (b.format
+                  ? release.assets.find((a) => a.name.toLowerCase().endsWith(b.format.toLowerCase()))
+                  : null);
               if (match) {
                 b.url = match.browser_download_url;
                 b.size = formatBytes(match.size) || b.size;
