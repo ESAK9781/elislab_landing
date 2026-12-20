@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Eli's Lab</title>
+  <meta name="description" content="About Eli's Lab (elislab.dev) — architecture, subdomain setup, and background." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topbar">
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html" class="top-link mono">index</a>
+        <a href="downloads.html" class="top-link mono">downloads</a>
+        <a href="about.html" class="top-link is-current mono" aria-current="page">about</a>
+        <a data-gh-link href="https://github.com/ESAK9781" target="_blank" rel="noopener noreferrer" class="top-link mono">gh &#8599;</a>
+      </nav>
+    </header>
+
+    <main class="about-main">
+      <section class="about-hero">
+        <h1>About Eli's Lab</h1>
+        <p class="lead">
+          I'm Eli, an undergraduate double-majoring in Computer Science and Electrical &amp; Computer Engineering (ECE). <span class="mono domain-chip">elislab.dev</span> is my personal workshop and index for software projects, engineering tools, and interactive simulations.
+        </p>
+      </section>
+
+      <section class="about-block">
+        <h2 class="mono">How it's structured</h2>
+        <p>
+          Rather than cramming everything into one monolithic site, each project gets its own clean subdomain under <span class="mono domain-chip">*.elislab.dev</span>. Most are static builds hosted independently on GitHub Pages with their own repositories and release cycles.
+        </p>
+        <p>
+          The root domain acts purely as a fast, searchable registry so anything I've built is a few keystrokes away.
+        </p>
+
+        <dl class="stats-row mono">
+          <div>
+            <dt>Registered</dt>
+            <dd id="about-total">--</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd id="about-live">--</dd>
+          </div>
+          <div>
+            <dt>In Progress</dt>
+            <dd id="about-wip">--</dd>
+          </div>
+          <div>
+            <dt>Hosting</dt>
+            <dd>GitHub Pages</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="about-block">
+        <h2 class="mono">Areas of interest</h2>
+        <ul class="detail-list">
+          <li>
+            <span class="detail-label mono">Agentic AI</span>
+            <span class="detail-desc">Autonomous tool-using agents, multi-step workflows, and practical LLM systems.</span>
+          </li>
+          <li>
+            <span class="detail-label mono">Digital Electronics</span>
+            <span class="detail-desc">Digital logic, microcontrollers, hardware architecture, and embedded interfaces.</span>
+          </li>
+          <li>
+            <span class="detail-label mono">Automation</span>
+            <span class="detail-desc">Scripting, repeatable pipelines, and software that removes manual busywork.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="about-block">
+        <h2 class="mono">Registry shortcuts</h2>
+        <ul class="shortcut-list mono">
+          <li><kbd>/</kbd> or <kbd>&#8984;K</kbd> <span>Focus the search bar</span></li>
+          <li><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <span>Move through matching projects</span></li>
+          <li><kbd>&crarr;</kbd> <span>Open the selected subdomain</span></li>
+          <li><kbd>Esc</kbd> <span>Clear the current query</span></li>
+        </ul>
+      </section>
+
+      <section class="about-block">
+        <h2 class="mono">Links</h2>
+        <div class="about-links mono">
+          <a id="about-github" href="https://github.com/ESAK9781" target="_blank" rel="noopener noreferrer">github &#8599;</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">elislab.dev</span>
+      <span class="footer-meta mono">&copy; <span id="year"></span> Eli</span>
+    </footer>
+  </div>
+</body>
+</html>

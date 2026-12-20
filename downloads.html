@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloads — Eli's Lab</title>
+  <meta name="description" content="Cross-platform desktop builds for Eli's Lab projects via GitHub Releases (macOS, Windows, Linux)." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topbar">
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html" class="top-link mono">index</a>
+        <a href="downloads.html" class="top-link is-current mono" aria-current="page">downloads</a>
+        <a href="about.html" class="top-link mono">about</a>
+        <a data-gh-link href="https://github.com/ESAK9781" target="_blank" rel="noopener noreferrer" class="top-link mono">gh &#8599;</a>
+      </nav>
+    </header>
+
+    <main class="about-main">
+      <section class="about-hero">
+        <h1>Downloads</h1>
+        <p class="lead">
+          Cross-platform desktop builds distributed directly from each project's GitHub Releases — macOS, Windows, and Linux.
+        </p>
+      </section>
+
+      <section class="downloads-controls">
+        <div class="platform-tabs" role="tablist" aria-label="Filter by operating system">
+          <button class="platform-tab is-active mono" data-os="all" role="tab" aria-selected="true">All</button>
+          <button class="platform-tab mono" data-os="macos" role="tab" aria-selected="false">macOS</button>
+          <button class="platform-tab mono" data-os="windows" role="tab" aria-selected="false">Windows</button>
+          <button class="platform-tab mono" data-os="linux" role="tab" aria-selected="false">Linux</button>
+        </div>
+        <span class="detected-os mono" id="detected-os"></span>
+      </section>
+
+      <section class="downloads-list" id="downloads-list" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">elislab.dev</span>
+      <span class="footer-meta mono">&copy; <span id="year"></span> Eli</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eli's Lab</title>
+  <meta name="description" content="Search the elislab.dev project registry — CS experiments, simulations, and web tools hosted across *.elislab.dev." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topbar">
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html" class="top-link is-current mono" aria-current="page">index</a>
+        <a href="downloads.html" class="top-link mono">downloads</a>
+        <a href="about.html" class="top-link mono">about</a>
+        <a data-gh-link href="https://github.com/ESAK9781" target="_blank" rel="noopener noreferrer" class="top-link mono">gh &#8599;</a>
+      </nav>
+    </header>
+
+    <main class="portal-main">
+      <section class="hero-compact">
+        <div class="portal-header">
+          <h1>Eli's Lab</h1>
+          <p class="portal-sub">
+            Registry of projects and experiments on <span class="mono">*.elislab.dev</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="search-section" aria-label="Search project registry">
+        <div class="search-box" id="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Search projects, subdomains, or tags..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            autofocus
+            aria-label="Search projects, subdomains, or tags"
+            aria-controls="project-list"
+          />
+
+          <button id="search-clear" class="search-clear mono" type="button" aria-label="Clear search" hidden>
+            &times;
+          </button>
+
+          <kbd class="search-kbd mono" id="search-kbd" title="Press / to search">/</kbd>
+        </div>
+
+        <div class="results-meta mono">
+          <span id="results-count">0 projects</span>
+          <span class="results-hints">
+            <kbd>&uarr;&darr;</kbd> navigate &middot; <kbd>&crarr;</kbd> open
+          </span>
+        </div>
+
+        <ul class="project-list" id="project-list" role="listbox" aria-label="Matching projects"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">elislab.dev</span>
+      <span class="footer-meta mono">&copy; <span id="year"></span> Eli</span>
+    </footer>
+  </div>
+</body>
+</html>
