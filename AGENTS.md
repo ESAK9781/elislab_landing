@@ -88,7 +88,7 @@ When deploying a new project to `<slug>.elislab.dev`:
      - Plain static repo: place `CNAME` at the repo root (or `docs/CNAME`).
      - Vite / React / SPA: place `CNAME` in `public/CNAME` so it is copied into `dist/`.
    - In the project's GitHub repo: **Settings → Pages** → select source (branch or GitHub Actions), set Custom Domain to `<slug>.elislab.dev`, and enable **Enforce HTTPS** once DNS propagates.
-   - If the project has a dedicated landing/about page, host it at `/about` (or set `aboutUrl` in `projects.js` to its README/docs URL).
+   - **Routing standard**: If the project has a web app, serve the web app directly at the base root (`https://<slug>.elislab.dev/`) so users can type the short subdomain directly, and host its about/landing page at `/about` (or set `aboutUrl` in `projects.js` to its README/docs URL). Desktop-only or static content sites stay at `/`.
 
 3. **Register Here**
    - Add the project entry to `projects.js` (and `downloads` if it ships desktop binaries via GitHub Releases).
