@@ -324,7 +324,11 @@
 
   function getReleasesUrl(item) {
     if (item.releasesUrl) return item.releasesUrl;
-    if (item.repo) return `https://github.com/${item.repo}/releases/latest`;
+    if (item.repo) {
+      return item.unreleased
+        ? `https://github.com/${item.repo}/releases`
+        : `https://github.com/${item.repo}/releases/latest`;
+    }
     return config.githubUrl || "https://github.com";
   }
 
@@ -382,6 +386,16 @@
           })
           .join("");
 
+        const bodyHtml = item.unreleased
+          ? `<div class="release-pending mono">
+               <span>No desktop release published on GitHub yet.</span>
+               <span class="release-pending-links">
+                 ${item.webUrl ? `<a href="${escapeHtml(item.webUrl)}" target="_blank" rel="noopener noreferrer">open web app &#8599;</a>` : ""}
+                 <a href="https://github.com/${escapeHtml(item.repo)}" target="_blank" rel="noopener noreferrer">build from source &#8599;</a>
+               </span>
+             </div>`
+          : `<div class="builds-grid">${buildsHtml}</div>`;
+
         card.innerHTML = `
           <div class="release-head">
             <div class="release-title-wrap">
@@ -389,7 +403,7 @@
               <div>
                 <div class="release-name-row">
                   <h2 class="release-name">${escapeHtml(item.name)}</h2>
-                  ${item.version ? `<span class="release-version mono">${escapeHtml(item.version)}</span>` : ""}
+                  ${item.version ? `<span class="release-version${item.unreleased ? " is-pending" : ""} mono">${escapeHtml(item.version)}</span>` : ""}
                   ${item.updated ? `<span class="release-date mono">${escapeHtml(item.updated)}</span>` : ""}
                 </div>
                 <p class="release-summary">${escapeHtml(item.summary || "")}</p>
@@ -399,7 +413,7 @@
               gh releases &#8599;
             </a>
           </div>
-          <div class="builds-grid">${buildsHtml}</div>
+          ${bodyHtml}
         `;
 
         downloadsListEl.appendChild(card);
@@ -421,9 +435,19 @@
       fetch(`https://api.github.com/repos/${item.repo}/releases/latest`, {
         headers: { Accept: "application/vnd.github+json" },
       })
-        .then((res) => (res.ok ? res.json() : null))
+        .then((res) => {
+          if (res.status === 404) {
+            item.unreleased = true;
+            item.version = "unreleased";
+            item.updated = "No release yet";
+            renderDownloads();
+            return null;
+          }
+          return res.ok ? res.json() : null;
+        })
         .then((release) => {
           if (!release) return;
+          item.unreleased = false;
           if (release.tag_name) item.version = release.tag_name;
           if (release.published_at) {
             const d = new Date(release.published_at);

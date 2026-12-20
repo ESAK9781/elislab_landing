@@ -736,6 +736,45 @@ mark {
   border-radius: 5px;
 }
 
+.release-version.is-pending {
+  color: var(--amber);
+  background: rgba(226, 168, 75, 0.1);
+  border-color: rgba(226, 168, 75, 0.24);
+}
+
+.release-pending {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--line);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.release-pending-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.release-pending-links a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.release-pending-links a:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
 .release-date {
   font-size: 0.74rem;
   color: var(--ink-muted);

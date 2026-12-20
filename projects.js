@@ -99,8 +99,10 @@ window.ELISLAB_CONFIG = {
     {
       name: "adobesucks",
       repo: "ESAK9781/adobesucks",
-      version: "latest",
-      updated: "GitHub Releases",
+      unreleased: true,
+      webUrl: "https://pdf.elislab.dev",
+      version: "unreleased",
+      updated: "No release yet",
       icon: "app",
       logo: "/assets/logos/adobesucks.png",
       summary: "Native Rust PDF editor & headless CLI — strip locks, nuke DRM, convert XFA, and flatten Portfolios.",
