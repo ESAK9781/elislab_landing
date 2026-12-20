@@ -19,10 +19,17 @@
   const config = window.ELISLAB_CONFIG || { githubUrl: "https://github.com/ESAK9781", projects: [] };
   const projects = Array.isArray(config.projects) ? config.projects : [];
 
-  // 404 missing path readout
+  // 404 missing path readout & quick "/" shortcut back to registry
   const missingPathEl = document.getElementById("missing-path");
   if (missingPathEl) {
-    missingPathEl.textContent = window.location.pathname || "/";
+    const host = window.location.host || "elislab.dev";
+    missingPathEl.textContent = `${host}${window.location.pathname || "/"}`;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        window.location.href = "/";
+      }
+    });
   }
 
   // Footer year & GitHub nav links

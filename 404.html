@@ -29,14 +29,33 @@
     </header>
 
     <main class="not-found-main">
-      <span class="not-found-code mono">404</span>
-      <h1>Page not found</h1>
-      <p class="lead">
-        No endpoint exists at <span class="mono domain-chip" id="missing-path">/</span> on this domain.
-      </p>
-      <div class="not-found-actions">
-        <a href="/" class="not-found-link mono">&larr; back to registry</a>
-      </div>
+      <section class="not-found-card" aria-labelledby="not-found-heading">
+        <div class="not-found-meta mono">
+          <span class="not-found-pill">
+            <span class="not-found-dot" aria-hidden="true"></span>
+            404
+          </span>
+          <span class="not-found-label">route not found</span>
+        </div>
+
+        <h1 id="not-found-heading">Nothing at this address</h1>
+
+        <div class="not-found-path mono" id="missing-path">elislab.dev/</div>
+
+        <p class="not-found-desc">
+          The page you requested doesn't exist on this domain. Head back to the registry to search projects or browse desktop releases.
+        </p>
+
+        <div class="not-found-actions">
+          <a href="/" class="not-found-btn not-found-btn-primary mono">&larr; back to registry</a>
+          <a href="/downloads" class="not-found-btn mono">downloads</a>
+          <a href="/about" class="not-found-btn mono">about</a>
+        </div>
+
+        <div class="not-found-hint mono">
+          press <kbd>/</kbd> to jump to search
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
