@@ -9,6 +9,12 @@
   const config = window.ELISLAB_CONFIG || { githubUrl: "https://github.com/ESAK9781", projects: [] };
   const projects = Array.isArray(config.projects) ? config.projects : [];
 
+  // 404 missing path readout
+  const missingPathEl = document.getElementById("missing-path");
+  if (missingPathEl) {
+    missingPathEl.textContent = window.location.pathname || "/";
+  }
+
   // Footer year & GitHub nav links
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

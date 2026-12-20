@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Non-page repository files
+Disallow: /AGENTS.md
+Disallow: /CNAME

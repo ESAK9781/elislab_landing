@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Eli's Lab</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/projects.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topbar">
+      <nav class="topnav" aria-label="Primary">
+        <a href="/" class="top-link mono">index</a>
+        <a href="/downloads" class="top-link mono">downloads</a>
+        <a href="/about" class="top-link mono">about</a>
+        <a data-gh-link href="https://github.com/ESAK9781" target="_blank" rel="noopener noreferrer" class="top-link mono">gh &#8599;</a>
+      </nav>
+    </header>
+
+    <main class="not-found-main">
+      <span class="not-found-code mono">404</span>
+      <h1>Page not found</h1>
+      <p class="lead">
+        No endpoint exists at <span class="mono domain-chip" id="missing-path">/</span> on this domain.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="not-found-link mono">&larr; back to registry</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">elislab.dev</span>
+      <span class="footer-meta mono">&copy; <span id="year"></span> Eli</span>
+    </footer>
+  </div>
+</body>
+</html>
