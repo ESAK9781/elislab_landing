@@ -12,9 +12,9 @@ window.ELISLAB_CONFIG = {
     {
       name: "MFR Studio",
       subdomain: "mfr.elislab.dev",
-      url: "https://mfr.elislab.dev/app/",
+      url: "https://mfr.elislab.dev",
       repo: "ESAK9781/mfr-studio",
-      aboutUrl: "https://mfr.elislab.dev",
+      aboutUrl: "https://mfr.elislab.dev/about",
       status: "live",
       category: "writing",
       icon: "doc",
@@ -25,7 +25,7 @@ window.ELISLAB_CONFIG = {
     {
       name: "adobesucks",
       subdomain: "pdf.elislab.dev",
-      url: "https://pdf.elislab.dev",
+      url: "https://pdf.elislab.dev/app",
       repo: "ESAK9781/adobesucks",
       aboutUrl: "https://pdf.elislab.dev/about",
       status: "live",
