@@ -74,7 +74,7 @@ window.ELISLAB_CONFIG = {
       logo: "/assets/logos/mfr-studio.png",
       summary: "Native desktop Air Force memorandum editor (AFH 33-337) with live PDF preview and auto-updates.",
       builds: [
-        { os: "macos", label: "macOS", arch: "Universal Installer", format: ".pkg", asset: "MFR-Studio-macos-universal.pkg" },
+        { os: "macos", label: "macOS", arch: "Universal", format: ".dmg", asset: "MFR-Studio-macos-universal.dmg" },
         { os: "windows", label: "Windows", arch: "x64 Installer", format: ".exe", asset: "MFR-Studio-windows-x64-setup.exe" },
         { os: "linux", label: "Linux", arch: "Debian / Ubuntu", format: ".deb", asset: "MFR-Studio-linux-x64.deb" },
         { os: "linux", label: "Linux", arch: "x86_64 Portable", format: ".tar.gz", asset: "MFR-Studio-linux-x64.tar.gz" },
@@ -100,7 +100,6 @@ window.ELISLAB_CONFIG = {
     {
       name: "adobesucks",
       repo: "ESAK9781/adobesucks",
-      unreleased: true,
       webUrl: "https://pdf.elislab.dev",
       version: "v0.2.0",
       updated: "Dec 2026",
@@ -108,8 +107,8 @@ window.ELISLAB_CONFIG = {
       logo: "/assets/logos/adobesucks.png",
       summary: "Native Rust PDF editor & headless CLI — strip locks, nuke DRM, convert XFA, and flatten Portfolios.",
       builds: [
-        { os: "macos", label: "macOS", arch: "Apple Silicon Installer", format: ".pkg", asset: "adobesucks-macos-arm64.pkg" },
-        { os: "macos", label: "macOS", arch: "Intel x64 Installer", format: ".pkg", asset: "adobesucks-macos-x86_64.pkg" },
+        { os: "macos", label: "macOS", arch: "Apple Silicon", format: ".dmg", asset: "adobesucks-macos-arm64.dmg" },
+        { os: "macos", label: "macOS", arch: "Intel x64", format: ".dmg", asset: "adobesucks-macos-x86_64.dmg" },
         { os: "windows", label: "Windows", arch: "x64 Installer", format: ".exe", asset: "adobesucks-windows-x86_64-setup.exe" },
         { os: "linux", label: "Linux", arch: "x86_64 Installer", format: ".run", asset: "adobesucks-linux-x86_64.run" },
         { os: "linux", label: "Linux", arch: "x86_64 Portable", format: ".tar.gz", asset: "adobesucks-linux-x86_64.tar.gz" },
