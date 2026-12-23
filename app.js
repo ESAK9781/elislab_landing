@@ -302,6 +302,7 @@
   function detectOS() {
     const ua = (navigator.userAgent || "").toLowerCase();
     const plat = (navigator.platform || "").toLowerCase();
+    if (ua.includes("android")) return "android";
     if (plat.includes("mac") || ua.includes("mac os")) return "macos";
     if (plat.includes("win") || ua.includes("windows")) return "windows";
     if (plat.includes("linux") || ua.includes("linux")) return "linux";
@@ -342,7 +343,7 @@
     const userOS = detectOS();
     let activeOS = "all";
 
-    const OS_NAMES = { macos: "macOS", windows: "Windows", linux: "Linux" };
+    const OS_NAMES = { macos: "macOS", windows: "Windows", linux: "Linux", android: "Android" };
     if (detectedOsEl && userOS) {
       detectedOsEl.textContent = `detected: ${OS_NAMES[userOS]}`;
     }
